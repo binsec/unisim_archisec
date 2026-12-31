@@ -23685,7 +23685,7 @@ template <	typename	ARCH>
 void OpVmov_f32i<	ARCH>::execute( ARCH & cpu)
 {
 	{
-		cpu.SetVSR( vd, fpimm );
+		cpu.SetVSU( vd, typename ARCH::U32( VFPExpandImm( n, exp, man ).template toBits<uint32_t>() ) );
 }}
 
 template <	typename	ARCH>
@@ -23706,7 +23706,7 @@ template <	typename	ARCH>
 void OpVmov_f64i<	ARCH>::execute( ARCH & cpu)
 {
 	{
-		cpu.SetVDR( vd, fpimm );
+		cpu.SetVDU( vd, typename ARCH::U64( VFPExpandImm( n, exp, man ).template toBits<uint64_t>() ) );
 }}
 
 template <	typename	ARCH>
@@ -23726,7 +23726,7 @@ template <	typename	ARCH>
 void OpVmov_f32s<	ARCH>::execute( ARCH & cpu)
 {
 	{
-		cpu.SetVSR( vd, cpu.GetVSR( vm ) );
+		cpu.SetVSU( vd, cpu.GetVSU( vm ) );
 }}
 
 template <	typename	ARCH>
@@ -23746,7 +23746,7 @@ template <	typename	ARCH>
 void OpVmov_f64d<	ARCH>::execute( ARCH & cpu)
 {
 	{
-		cpu.SetVDR( vd, cpu.GetVDR( vm ) );
+		cpu.SetVDU( vd, cpu.GetVDU( vm ) );
 }}
 
 template <	typename	ARCH>

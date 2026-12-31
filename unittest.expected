@@ -60,6 +60,74 @@ Arm32dba.decode ~thumb:true ~addr:0x4000l 0x000af04fl
 (0x00004000,0) r0<32> := 0x0000000a; goto 1
 (0x00004000,1) goto (0x00004004,0)
 
+Arm32dba.decode ~thumb:true ~addr:0x4000l 0x4a62eef0l
+(address . 0x00004000)
+(opcode . 0x4a62eef0)
+(size . 4)
+(mnemonic . "vmov.f32	s9, s5")
+(0x00004000,0) %%0<32> := (d2<64> {32,63}); goto 1
+(0x00004000,1) d4<64>{32,63} := %%0<32>; goto 2
+(0x00004000,2) goto (0x00004004,0)
+
+Arm32dba.decode ~thumb:true ~addr:0x4000l 0x4b42eeb0l
+(address . 0x00004000)
+(opcode . 0x4b42eeb0)
+(size . 4)
+(mnemonic . "vmov.f64	d4, d2")
+(0x00004000,0) %%0<64> := d2<64>; goto 1
+(0x00004000,1) d4<64> := %%0<64>; goto 2
+(0x00004000,2) goto (0x00004004,0)
+
+Arm32dba.decode ~thumb:false ~addr:0x4000l 0xeef04a62l
+(address . 0x00004000)
+(opcode . 0xeef04a62)
+(size . 4)
+(mnemonic . "vmov.f32	s9, s5")
+(0x00004000,0) %%0<32> := (d2<64> {32,63}); goto 1
+(0x00004000,1) d4<64>{32,63} := %%0<32>; goto 2
+(0x00004000,2) goto (0x00004004,0)
+
+Arm32dba.decode ~thumb:false ~addr:0x4000l 0xeeb04b42l
+(address . 0x00004000)
+(opcode . 0xeeb04b42)
+(size . 4)
+(mnemonic . "vmov.f64	d4, d2")
+(0x00004000,0) %%0<64> := d2<64>; goto 1
+(0x00004000,1) d4<64> := %%0<64>; goto 2
+(0x00004000,2) goto (0x00004004,0)
+
+Arm32dba.decode ~thumb:true ~addr:0x4000l 0x8a02eebdl
+(address . 0x00004000)
+(opcode . 0x8a02eebd)
+(size . 4)
+(mnemonic . "vmov.f32	s16, #210; -0.28125")
+(0x00004000,0) d8<64>{0,31} := 0xbe900000; goto 1
+(0x00004000,1) goto (0x00004004,0)
+
+Arm32dba.decode ~thumb:true ~addr:0x4000l 0x0b00eeb7l
+(address . 0x00004000)
+(opcode . 0x0b00eeb7)
+(size . 4)
+(mnemonic . "vmov.f64	d0, #112; 1")
+(0x00004000,0) d0<64> := 0x3ff0000000000000; goto 1
+(0x00004000,1) goto (0x00004004,0)
+
+Arm32dba.decode ~thumb:false ~addr:0x4000l 0xeebd8a02l
+(address . 0x00004000)
+(opcode . 0xeebd8a02)
+(size . 4)
+(mnemonic . "vmov.f32	s16, #210; -0.28125")
+(0x00004000,0) d8<64>{0,31} := 0xbe900000; goto 1
+(0x00004000,1) goto (0x00004004,0)
+
+Arm32dba.decode ~thumb:false ~addr:0x4000l 0xeeb70b00l
+(address . 0x00004000)
+(opcode . 0xeeb70b00)
+(size . 4)
+(mnemonic . "vmov.f64	d0, #112; 1")
+(0x00004000,0) d0<64> := 0x3ff0000000000000; goto 1
+(0x00004000,1) goto (0x00004004,0)
+
 Aarch64dba.decode ~addr:0x4000L 0x18000020l
 (address . 0x0000000000004000)
 (opcode . 0x18000020)

@@ -461,6 +461,16 @@ namespace arm {
         for (unsigned byte = 0, bit = 0; byte < bcT; byte += 1, bit += 8) bytes[byte] = bits >> bit;
       } else throw std::logic_error("unexpected FP size");
     }
+
+    template <typename T>
+    T toBits() const
+    {
+      uint8_t bytes[sizeof (T)];
+      this->toBytes( bytes );
+      T bits = 0;
+      for (unsigned byte = sizeof (T); byte-- > 0;) bits = bits << 8 | bytes[byte];
+      return bits;
+    }
   };
 
   template <class ARCH, unsigned posT, typename FPCTRL>
